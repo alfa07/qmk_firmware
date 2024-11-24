@@ -77,7 +77,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    KC_ESC,  HOME_A , HOME_S , HOME_D , HOME_F , KC_G   ,                                     KC_H   , HOME_J , HOME_K , HOME_L , HOME_SCLN, KC_QUOT,
    SC_LSPO, KC_Z   , KC_X   , KC_C   , KC_V   , KC_B   ,                                     KC_N   , KC_M   , KC_COMM, KC_DOT , KC_SLSH,   SC_RSPC,
                      LT2_GRV, KC_MINS,          LT1_BS , CM_SPAL, SH_ENL , SH_ENR , CM_SPAR, SYM    ,          KC_LBRC ,LT2_RBRC,
-                                                         KC_LCBR, KC_RCBR, C(KC_D), C(KC_U),
+                                                         KC_LCBR, KC_RCBR, C(KC_D), C(KC_U)
    ),
   [_COLEMAK] = LAYOUT_5x6_5(
   /* COLEMAK
