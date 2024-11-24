@@ -25,6 +25,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define SERIAL_USART_RX_PIN GP17
 // #define SERIAL_USART_PIN_SWAP
 
+#define EE_HANDS
+
 #define SPLIT_USB_DETECT
 #define SPLIT_USB_TIMEOUT 2000
 
