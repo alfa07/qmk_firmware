@@ -30,6 +30,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #define KINETIC_SPEED
 
+// When the user holds a key after tapping it, the tapping function is repeated by default,
+// rather than activating the hold function.
+// This allows keeping the ability to auto-repeat the tapping function of a dual-role key.
+// QUICK_TAP_TERM enables fine tuning of that ability.
+// If set to 0, it will remove the auto-repeat ability and activate the hold function instead.
+#define QUICK_TAP_TERM 0
+
 // Configure the global tapping term (default: 200ms)
 #define TAPPING_TERM 200
 
