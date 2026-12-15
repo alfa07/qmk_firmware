@@ -33,7 +33,6 @@
     },
 
     "processor": "RP2040",
-    "url": "",
     "layouts": {
         "LAYOUT_5x6_5": {
             "layout": [
