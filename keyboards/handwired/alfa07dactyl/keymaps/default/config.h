@@ -30,6 +30,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define SPLIT_USB_DETECT
 #define SPLIT_USB_TIMEOUT 2000
 
+// With SPLIT_USB_DETECT, a half powered without a host (e.g. a dock with no laptop)
+// becomes slave for good. Reboot a slave that never hears from a master so it
+// re-runs detection once the host appears.
+#define SPLIT_WATCHDOG_ENABLE
+
 #define KINETIC_SPEED
 
 // When the user holds a key after tapping it, the tapping function is repeated by default,

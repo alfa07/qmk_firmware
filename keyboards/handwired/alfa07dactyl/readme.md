@@ -1,5 +1,9 @@
 # handwired/jankrp2040dactyl
 
+**This firmware is for the black and yellow keyboard** (RP2040, split, EE_HANDS). The older white and orange keyboard is a different build: don't flash this onto it.
+
+It works behind a USB dock (CalDigit): `SPLIT_WATCHDOG_ENABLE` in `keymaps/default/config.h` lets the halves re-pick the USB side when the laptop connects after the dock already powered the keyboard.
+
 
 A budget Dactyl-Manuform build using Raspberry Pi Pico. 
 
