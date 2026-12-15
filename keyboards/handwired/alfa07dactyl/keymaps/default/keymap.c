@@ -22,10 +22,6 @@
 #define SH_ENR  RSFT_T(KC_ENT)
 
 #define SYM     MO(_SYMBOL)
-#define ADJ     MO(_ADJUST)
-
-#define QWERT   DF(_QWERTY)
-#define COLEM   DF(_COLEMAK)
 
 // Left-hand home row mods
 #define HOME_A LGUI_T(KC_A)
@@ -46,7 +42,6 @@
 
 enum layer_names {
   _QWERTY,
-  _COLEMAK,
   _SYMBOL,
   _ADJUST
 };
@@ -64,8 +59,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    * |------+------+------+------+------+------|                                  |------+------+------+------+------+------|
    * | LS/( |   Z  |   X  |   C  |   V  |   B  |                                  |   N  |   M  |   ,  |   .  |   /  | RS/) |
    * '-----------------------------------------/                                  \-----------------------------------------'
-   *               | LT2` |   -  |    /  SYM  /---------------.    .---------------\  SYM  \    |  [   | LT2] |
-   *               |      |      |   /       /  Cmd  / Shift /      \ Shift \  Cmd  \       \   |      |      |
+   *               | LT2` |   -  |    / SYM/  /---------------.    .---------------\  SYM  \    |  [   | LT2] |
+   *               |      |      |   / Bspc  /  Cmd  / Shift /      \ Shift \  Cmd  \       \   |      |      |
    *               '-------------'  '-------/ Space / Enter /        \ Enter \ Space \-------'  '-------------'
    *                                       /---------------/          \---------------\
    *                                      /    {   /   }  /            \  C-D  \  C-U  \
@@ -78,32 +73,6 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    SC_LSPO, KC_Z   , KC_X   , KC_C   , KC_V   , KC_B   ,                                     KC_N   , KC_M   , KC_COMM, KC_DOT , KC_SLSH,   SC_RSPC,
                      LT2_GRV, KC_MINS,          LT1_BS , CM_SPAL, SH_ENL , SH_ENR , CM_SPAR, SYM    ,          KC_LBRC ,LT2_RBRC,
                                                          KC_LCBR, KC_RCBR, C(KC_D), C(KC_U)
-   ),
-  [_COLEMAK] = LAYOUT_5x6_5(
-  /* COLEMAK
-   * .-----------------------------------------.                                  .-----------------------------------------.
-   * | Esc  |   1  |   2  |   3  |   4  |   5  |                                  |   6  |   7  |   8  |   9  |   0  |  Bsp |
-   * |------+------+------+------+------+------|                                  |------+------+------+------+------+------|
-   * | Tab  |   Q  |   W  |   F  |   P  |   G  |                                  |   J  |   L  |   U  |   Y  |   ;  |  \   |
-   * |------+------+------+------+------+------|                                  |------+------+------+------+------+------|
-   * | Ctrl |   A  |   R  |   S  |   T  |   D  |                                  |   H  |   N  |   E  |   I  |   O  |  '   |
-   * |------+------+------+------+------+------|                                  |------+------+------+------+------+------|
-   * | Shft |   Z  |   X  |   C  |   V  |   B  |                                  |   K  |   M  |   ,  |   .  |   /  | Shft |
-   * '-----------------------------------------/                                  \-----------------------------------------'
-   *               |  ADJ |   -  |    /  SYM  /---------------.    .---------------\  SYM  \    |   +  | ADJ  |
-   *               |      |      |   /       /  Cmd  / Shift /      \ Shift \  Cmd  \       \   |      |      |
-   *               '-------------'  '-------/ Space / Enter /        \ Enter \ Space \-------'  '-------------'
-   *                                       /---------------/          \---------------\
-   *                                      /  Alt  / Ctrl  /            \  Ctrl \  Alt  \
-   *                                     /       /       /              \       \       \
-   *                                    '---------------'                '---------------'
-   */
-   KC_ESC,  KC_1   , KC_2   , KC_3   , KC_4   , KC_5   ,                                     KC_6   , KC_7   , KC_8   , KC_9   , KC_0   , KC_BSPC,
-   KC_TAB , KC_Q   , KC_W   , KC_F   , KC_P   , KC_G   ,                                     KC_J   , KC_L   , KC_U   , KC_Y   , KC_SCLN, KC_BSLS,
-   KC_LCTL, KC_A   , KC_R   , KC_S   , KC_T   , KC_D   ,                                     KC_H   , KC_N   , KC_E   , KC_I   , KC_O   , KC_QUOT,
-   KC_LSFT, KC_Z   , KC_X   , KC_C   , KC_V   , KC_B   ,                                     KC_K   , KC_M   , KC_COMM, KC_DOT , KC_SLSH, KC_RSFT,
-                     ADJ    , KC_MINS,          SYM    , CM_SPAL, SH_ENL , SH_ENR , CM_SPAR, SYM    ,          KC_EQL , ADJ    ,
-                                                         KC_LALT, KC_LCTL, KC_RCTL, KC_RALT
    ),
   [_SYMBOL] = LAYOUT_5x6_5(
   /* SYMBOL
@@ -134,7 +103,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [_ADJUST] = LAYOUT_5x6_5(
   /* ADJUST
    * .-----------------------------------------.                                  .-----------------------------------------.
-   * |  RST |      |      |      |      | QWERT|                                  |COLEM |      |      |      |      | RST  |
+   * |  RST |      |      |      |      |      |                                  |      |      |      |      |      | RST  |
    * |------+------+------+------+------+------|                                  |------+------+------+------+------+------|
    * |      |      |      |      |      |  V+  |                                  |  B + |      |      |      |      |      |
    * |------+------+------+------+------+------|                                  |------+------+------+------+------+------|
@@ -149,8 +118,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    *                                      /       /       /            \       \       \
    *                                     /       /       /              \       \       \
    *                                    '---------------'                '---------------'
+   * DT_DN / DT_UP lower / raise the tapping term by 5 ms; DT_PRN types the current value.
    */
-   QK_BOOT, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, QWERT  ,                                     COLEM  , XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, QK_BOOT,
+   QK_BOOT, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                                     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, QK_BOOT,
    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_VOLU,                                     KC_BRIU, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
    XXXXXXX, DT_DOWN, DT_PRNT, DT_UP,   XXXXXXX, KC_VOLD,                                     KC_BRID, KC_MRWD, KC_MPLY, KC_MFFD, XXXXXXX, XXXXXXX,
    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_MUTE,                                     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, NK_ON  , NK_OFF ,
@@ -159,27 +129,25 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    )
 };
 
-void keyboard_post_init_user(void) {
-  // Customise these values to desired behaviour
-  // debug_enable=true;
-  // debug_matrix=true;
-  // debug_keyboard=true;
-  // debug_mouse=true;
-}
+// Chordal Hold handedness. '*' keys (thumbs and the Adjust layer keys) may be
+// held together with keys on either hand, so thumb mods and the reset combo
+// (hold Adjust, tap the corner key on the same half) work without waiting.
+const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT_5x6_5(
+  'L', 'L', 'L', 'L', 'L', 'L',                     'R', 'R', 'R', 'R', 'R', 'R',
+  'L', 'L', 'L', 'L', 'L', 'L',                     'R', 'R', 'R', 'R', 'R', 'R',
+  'L', 'L', 'L', 'L', 'L', 'L',                     'R', 'R', 'R', 'R', 'R', 'R',
+  'L', 'L', 'L', 'L', 'L', 'L',                     'R', 'R', 'R', 'R', 'R', 'R',
+            '*', 'L',      '*', '*', '*', '*', '*', '*',      'R', '*',
+                                '*', '*', '*', '*'
+);
 
-// bool get_ignore_mod_tap_interrupt(uint16_t keycode, keyrecord_t *record) {
-//   switch (keycode) {
-//     case CM_SPAR:
-//       return true;
-//     default:
-//       return false;
-//   }
-// }
-//
-// bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-//   // If console is enabled, it will print the matrix position and status of each key pressed
-// #ifdef CONSOLE_ENABLE
-//     uprintf("KL: kc: 0x%04X, col: %u, row: %u, pressed: %b, time: %u, interrupt: %b, count: %u\n", keycode, record->event.key.col, record->event.key.row, record->event.pressed, record->event.time, record->tap.interrupted, record->tap.count);
-// #endif
-//   return true;
-// }
+// QUICK_TAP_TERM is 0 (tap-then-hold activates the hold action). Backspace is
+// the exception: tap it, then hold it, and it auto-repeats.
+uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
+  switch (keycode) {
+    case LT1_BS:
+      return TAPPING_TERM;
+    default:
+      return QUICK_TAP_TERM;
+  }
+}

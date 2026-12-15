@@ -18,11 +18,13 @@
                 "matrix_state": true
             }
         },
+        "bootmagic": {
+            "matrix": [6, 5]
+        },
         "enabled": true
     },
     "features": {
         "extrakey": true,
-        "mousekey": true,
         "nkro": true,
         "bootmagic": true
     },
